@@ -1,0 +1,107 @@
+<style>
+  /* make the lens hero section full width, no padding, and let it scroll naturally */
+  section.page-section:has(#kk-lens){ padding-top:0 !important; padding-bottom:0 !important; min-height:0 !important; }
+  section.page-section:has(#kk-lens) .content-wrapper{ padding:0 !important; max-width:none !important; }
+  section.page-section:has(#kk-lens) .fluid-engine:not(.is-editing){ display:block !important; }
+  section.page-section:has(#kk-lens) .fluid-engine:not(.is-editing) .fe-block{ width:100% !important; }
+</style>
+<!-- Kai Kreative lens scroll hero. Frames hosted at https://cdn.jsdelivr.net/gh/hannahontheisland-ctrl/kaikreative-lens@b82bdccf23f7f0510c0a236c670060985f6540aa/frames/ -->
+<div id="kk-lens">
+<style>
+#kk-lens{--S:clamp(1px,100vw / 1024,1.5px);position:relative;width:100%;background:#fafafa;color:#111;font-family:"Inter Tight",Inter,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+#kk-lens *{box-sizing:border-box}
+#kk-lens .kl-hero{position:relative;height:calc(650*var(--S));text-align:center}
+#kk-lens h1{position:absolute;left:0;right:0;top:calc(113*var(--S));margin:0;font-size:calc(54*var(--S));line-height:1;font-weight:600;letter-spacing:-.01em;color:#111;text-wrap:balance}
+#kk-lens h1 span{font-weight:300}
+#kk-lens .kl-seq{position:absolute;left:50%;top:calc(223*var(--S));width:calc(356*var(--S));height:calc(445*var(--S));transform:translateX(-50%)}
+#kk-lens canvas{position:absolute;inset:0;width:100%;height:100%}
+#kk-lens .kl-about{position:relative;z-index:2;margin-top:calc(-105*var(--S));padding-top:calc(240*var(--S));color:#f2f2f2;
+  background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.55) calc(50*var(--S)),#000 calc(100*var(--S)))}
+#kk-lens .kl-wrap{max-width:calc(560*var(--S));margin:0 auto;padding:0 20px calc(140*var(--S))}
+#kk-lens h2{margin:0 0 calc(20*var(--S));font-size:calc(34*var(--S));line-height:1.1;font-weight:600;color:#fff}
+#kk-lens p{font-size:calc(17*var(--S));line-height:1.55;color:#cfcfcf;margin:0 0 calc(24*var(--S))}
+#kk-lens ul{list-style:none;padding:0;margin:0 0 0 calc(50*var(--S));display:grid;grid-template-columns:1fr 1fr;gap:calc(10*var(--S)) calc(40*var(--S));font-size:calc(17*var(--S));color:#bdbdbd}
+#kk-lens li{margin:0;padding:0}
+#kk-lens li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#e03a2f;margin-right:10px;vertical-align:middle}
+@media(max-width:600px){
+  #kk-lens .kl-hero{height:520px}
+  #kk-lens h1{top:96px;font-size:38px}
+  #kk-lens .kl-seq{top:170px;width:265px;height:330px}
+  #kk-lens .kl-about{margin-top:-125px;padding-top:200px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.6) 40px,#000 85px)}
+  #kk-lens h2{font-size:28px}
+  #kk-lens p,#kk-lens ul{font-size:16px}
+  #kk-lens ul{margin-left:0}
+}
+</style>
+<section class="kl-hero">
+  <h1>Opening doors <span>to creativity</span></h1>
+  <div class="kl-seq" id="kl-seq"><canvas id="kl-cv" role="img" aria-label="Camera lens; its focal-length ring turns as you scroll"></canvas></div>
+</section>
+<section class="kl-about">
+  <div class="kl-wrap">
+    <h2>Your creative partner.</h2>
+    <p>Agency-quality social media, photography and design for brands that want to be seen, from a studio in Victoria, BC.</p>
+    <p>What we make:</p>
+    <ul><li>Strategy</li><li>Photo</li><li>Video</li><li>Social</li><li>Design</li><li>Content</li></ul>
+  </div>
+</section>
+<script>
+(function(){
+  var BASE = 'https://cdn.jsdelivr.net/gh/hannahontheisland-ctrl/kaikreative-lens@b82bdccf23f7f0510c0a236c670060985f6540aa/frames/';
+  var N = 80, EASE_MS = 260;
+  var el = document.getElementById('kl-seq'), cv = document.getElementById('kl-cv');
+  if (!el || !cv || cv.dataset.on) return; cv.dataset.on = 1;
+  var ctx = cv.getContext('2d');
+  var phone = matchMedia('(max-width:600px)');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var imgs = new Array(N), ok = new Array(N).fill(false);
+  var vh = 0, top = 0, k = 1, last = -1, target = -1, easing = null, raf = 0;
+  function scaleK(){ return Math.min(1.5, Math.max(1, innerWidth / 1024)); }
+  function measure(){
+    vh = document.documentElement.clientHeight || innerHeight;
+    var r = el.getBoundingClientRect();
+    top = r.top + scrollY; k = phone.matches ? 1 : scaleK();
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+    last = -1; kick();
+  }
+  function draw(i){
+    i = Math.max(0, Math.min(N - 1, i));
+    var j = i;
+    if (!ok[j]) { for (var g = 1; g < N; g++) { if (ok[i - g]) { j = i - g; break; } if (ok[i + g]) { j = i + g; break; } } }
+    if (!ok[j] || j === last) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(imgs[j], 0, 0, cv.width, cv.height);
+    last = j;
+  }
+  function frameFor(){ return Math.max(0, Math.min(N - 1, Math.round((scrollY - (top - vh)) / k / 10))); }
+  function tick(now){
+    raf = 0;
+    var idx = frameFor();
+    if (idx !== target) { var from = last < 0 ? idx : last; easing = { t0: now, from: from, delta: idx - from }; target = idx; }
+    if (easing) {
+      var p = Math.min(1, (now - easing.t0) / EASE_MS);
+      draw(easing.from + Math.round(easing.delta * (1 - Math.pow(1 - p, 3))));
+      if (p >= 1) easing = null; else kick();
+    } else if (last !== idx) draw(idx);
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
+  function load(i){
+    return new Promise(function(res){
+      var im = new Image(); im.decoding = 'async';
+      im.onload = function(){ ok[i] = true; if (Math.abs(i - target) < 2 || last < 0) { last = -1; kick(); } res(); };
+      im.onerror = res;
+      im.src = BASE + String(i + 1).padStart(3, '0') + '.webp'; imgs[i] = im;
+    });
+  }
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  addEventListener('scroll', kick, { passive: true });
+  if (phone.addEventListener) phone.addEventListener('change', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  var start = frameFor(), order = [start];
+  for (var d = 1; d < N; d++) { if (start + d < N) order.push(start + d); if (start - d >= 0) order.push(start - d); }
+  load(order[0]).then(function(){ var q = 1; function next(){ if (q < order.length) load(order[q++]).then(next); } for (var c = 0; c < 6; c++) next(); });
+})();
+</script>
+</div>
