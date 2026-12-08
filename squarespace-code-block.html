@@ -15,7 +15,7 @@
 #kk-lens h1 span{font-weight:300}
 #kk-lens .kl-seq{position:absolute;left:50%;top:calc(223*var(--S));width:calc(356*var(--S));height:calc(445*var(--S));transform:translateX(-50%)}
 #kk-lens canvas{position:absolute;inset:0;width:100%;height:100%}
-#kk-lens .kl-about{position:relative;z-index:2;margin-top:calc(-105*var(--S));padding-top:calc(240*var(--S));color:#f2f2f2;
+#kk-lens .kl-about{position:relative;z-index:2;margin-top:calc(-105*var(--S));height:calc(240*var(--S));color:#f2f2f2;
   background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.55) calc(50*var(--S)),#000 calc(100*var(--S)))}
 #kk-lens .kl-wrap{max-width:calc(560*var(--S));margin:0 auto;padding:0 20px calc(140*var(--S))}
 #kk-lens h2{margin:0 0 calc(20*var(--S));font-size:calc(34*var(--S));line-height:1.1;font-weight:600;color:#fff}
@@ -27,7 +27,7 @@
   #kk-lens .kl-hero{height:520px}
   #kk-lens h1{top:96px;font-size:38px}
   #kk-lens .kl-seq{top:170px;width:265px;height:330px}
-  #kk-lens .kl-about{margin-top:-125px;padding-top:200px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.6) 40px,#000 85px)}
+  #kk-lens .kl-about{margin-top:-125px;height:200px;background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.6) 40px,#000 85px)}
   #kk-lens h2{font-size:28px}
   #kk-lens p,#kk-lens ul{font-size:16px}
   #kk-lens ul{margin-left:0}
@@ -37,14 +37,7 @@
   <h1>Opening doors <span>to creativity</span></h1>
   <div class="kl-seq" id="kl-seq"><canvas id="kl-cv" role="img" aria-label="Camera lens; its focal-length ring turns as you scroll"></canvas></div>
 </section>
-<section class="kl-about">
-  <div class="kl-wrap">
-    <h2>Your creative partner.</h2>
-    <p>Agency-quality social media, photography and design for brands that want to be seen, from a studio in Victoria, BC.</p>
-    <p>What we make:</p>
-    <ul><li>Strategy</li><li>Photo</li><li>Video</li><li>Social</li><li>Design</li><li>Content</li></ul>
-  </div>
-</section>
+<section class="kl-about" aria-hidden="true"></section>
 <script>
 (function(){
   var BASE = 'https://cdn.jsdelivr.net/gh/hannahontheisland-ctrl/kaikreative-lens@b82bdccf23f7f0510c0a236c670060985f6540aa/frames/';
